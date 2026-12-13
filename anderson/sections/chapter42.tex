@@ -183,15 +183,29 @@
     $\iota : \mathbb{Z}_p \to F$ discussed in Section 42.3 is a one-to-one
     ring homomorphism.
 \end{problem}
-\unsolved
+\solved
 
 \begin{proof}
-    Let $x, y \in \mathbb{Z}_p$.
-    Then 
-    \[\iota([x + y]) = \]
-    and 
+    Let $[x], [y] \in \mathbb{Z}_p$.
+    Then
+    \[\iota([x + y]) = (x+y)1_F = \iota([x]) + \iota([y]),\]
+    and
+    \[\iota([x][y]) = xy1_F = \iota([x])\iota([y]).\]
+    Thus $\iota$ preserves addition, multiplication, and the
+    multiplicative identity, so it is a ring homomorphism.
+
+    Suppose
+    \[\iota([x]) = \iota([y]).\]
+    Then
+    \[\iota([x]) - \iota([y]) = 0
+    \iff \iota([x] - [y]) = 0.\]
+    So $(x-y)1_F = 0_F$, meaning $p \mid x-y$
+    since $F$ has characteristic $p$.
+    Thus $x$ and $y$ are in the same coset, so $[x] = [y]$.
+    Thus $\iota$ is one-to-one.
 \end{proof}
 
+\newpage
 \begin{problem}{7}
     \begin{enumerate}
         \item[(a)] For a field $F$ with characteristic zero, we defined in
@@ -205,7 +219,31 @@
         subfield of $F$.
     \end{enumerate}
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Let $K$ be an arbitrary subfield of $F$.
+    Since $K$ is a subfield, it contains $1_F$ and is closed
+    under addition, subtraction, and multiplication.
+    Thus, it contains every integer multiple of $1_F$.
+    Since $K$ is also closed under division by nonzero elements,
+    it contains every element of $\iota(\mathbb{Q})$.
+    Thus $\iota(\mathbb{Q}) \subset K$.
+    Since $K$ was an arbitrary subfield, we find that
+    $\iota(\mathbb{Q})$ is a minimal subfield of $F$.
+\end{proof}
+
+\begin{proof}
+    Let $K$ be an arbitrary subfield of $F$.
+    Since $K$ is a subfield, it contains $1_F$ and is closed
+    under addition and multiplication.
+    Thus, it contains every integer multiple of $1_F$.
+    Since $F$ has characteristic $p$, every element of
+    $\iota(\mathbb{Z}_p)$ is an integer multiple of $1_F$.
+    Thus $\iota(\mathbb{Z}_p) \subset K$.
+    Since $K$ was an arbitrary subfield, we find that
+    $\iota(\mathbb{Z}_p)$ is the smallest subfield of $F$.
+\end{proof}
 
 \begin{problem}{8}
     Let $K$ be a field, and consider the set of all subfields of $K$ (this

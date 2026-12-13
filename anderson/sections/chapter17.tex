@@ -1,17 +1,37 @@
 \begin{problem}[Warmup]{(a)}
     What is the kernel of $\varphi : \mathbb{Z}_6 \to \mathbb{Z}_2$ given by $\varphi([a]_6) = [a]_2$?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Simply check the $6$ cosets to find $\ker(\varphi) = \{[0]_6, [2]_6, [4]_6\} = \{[2k]_6 \mid k \in \mathbb{Z}\}$.
+\end{proof}
 
 \begin{problem}[Warmup]{(b)}
     Write down the pre-images from the example in part a, and check that they are cosets.
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    We have
+    \[\varphi^{-1}([0]_2) = \{[0]_6, [2]_6, [4]_6\} \text{ and } \varphi^{-1}([1]_2) = \{[1]_6, [3]_6, [5]_6\}.\]
+    Letting $K = \ker(\varphi) = \{[0]_6, [2]_6, [4]_6\}$, these are the cosets
+    \[\varphi^{-1}([0]_2) = [0]_6 + K \text{ and } \varphi^{-1}([1]_2) = [1]_6 + K = \{[1]_6, [3]_6, [5]_6\}.\]
+\end{proof}
 
 \begin{problem}[Warmup]{(c)}
     Consider the function $f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = x^2$. How many real numbers are there for which $f(x) = 0$? How about for $f(x) = 4$? Why does this tell us that $f$ is \emph{not} a homomorphism?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    If $f(x) = x^2 = 0$ then $x = 0$, so $|f^{-1}(0)| = 1$.
+    If $f(x) = x^2 = 4$ then $x = \pm 2$, so $|f^{-1}(4)| = 2$.
+    Suppose $f$ were a homomorphism. 
+    Then every nonempty preimage $f^{-1}(b)$ is a coset of $\ker f$, and all cosets of $\ker f$ have the same cardinality.
+    But $|f^{-1}(0)| \neq |f^{-1}(4)|$, which is a contradiction.
+    Thus $f$ is not a homomorphism.
+\end{proof}
 
 \begin{problem}[Warmup]{(d)}
     Give examples of ring homomorphisms $\varphi$ satisfying the following (or say why you can't):

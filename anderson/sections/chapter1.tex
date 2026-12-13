@@ -1,22 +1,178 @@
+\newpage
+If $X$ is a set, let $\Sym(X)$ be the set of all bijections $X \to X$. We consider
+$\Sym(X)$ as a group whose operation is composition of functions.
+
+\begin{problem}{A}
+    Given any group $G$, show that $G$ is isomorphic to some subgroup of $\Sym(G)$.
+\end{problem}
+\solved
+
+\begin{proof}
+    Consider functions of the form $f_g(x) = gx$ where $f_g : G \to G$. 
+    Now, suppose $a, b \in G$ such that $f_g(a) = f_g(b)$. Then 
+    \[ga = gb \implies g^{-1}(ga) = g^{-1}(gb) \implies a = b.\]
+    Thus $f_g$ is one-to-one.
+    Now, take $a \in G$. Then 
+    \[f_g(g^{-1}a) = (g g^{-1})a = a.\]
+    Thus $f_g$ is onto.
+    It follows that $f_g$ is a bijection on $G$.
+    Thus $F_G = \{f_g \mid g \in G\} \subset \Sym(G)$.
+
+    Now, consider the mapping $\psi : G \to F_G$ defined 
+    \[\psi(g) = f_g.\]
+    For $g, h \in G$ and any $x \in G$,
+    \[f_{gh}(x) = (gh)x = g(hx) = f_g(f_h(x)) = (f_g \circ f_h)(x),\]
+    so $\psi(gh) = \psi(g) \circ \psi(h)$.
+    Thus $\psi$ preserves the group operation.
+
+    Suppose $\psi(g) = \psi(h)$. Then $f_g(1) = f_h(1)$, that is, $g = h$.
+    Thus $\psi$ is one-to-one, and $\psi$ is onto $F_G$ by the definition of $F_G$.
+
+    Finally, $F_G$ is a subgroup of $\Sym(G)$: it contains the identity map $f_1$, 
+    it is closed under composition since $f_g \circ f_h = f_{gh}$, 
+    and it is closed under inverses since $f_g \circ f_{g^{-1}} = f_1 = f_{g^{-1}} \circ f_g$.
+    Therefore $\psi$ is an isomorphism from $G$ onto the subgroup $F_G$ of $\Sym(G)$.
+\end{proof}
+
+Let $I_n = \{1, 2, \dots, n\}$ and $S_n = \Sym(I_n)$.
+
+We call a permutation a \emph{cycle} if it has the form
+\[
+  c_1 \mapsto c_2,\quad c_2 \mapsto c_3,\quad \dots,\quad c_{n-1} \mapsto c_n,\quad c_n \mapsto c_1,
+\]
+and all other elements are fixed. We denote such a cycle by $(c_1\ c_2\ \dots\ c_n)$.
+Two cycles $(c_1\ \dots\ c_n)$ and $(d_1\ \dots\ d_m)$ are \emph{disjoint} if the sets
+$\{c_1, \dots, c_n\}$ and $\{d_1, \dots, d_m\}$ are disjoint.
+
+\newpage
+\begin{problem}{B.1}
+    Prove that every permutation on $I_n$ can be written as a product of disjoint cycles.
+\end{problem}
+\solved
+
+\begin{proof}
+    We use induction on $n$.
+    If $n = 1$, then $f$ is the identity and we are done.
+
+    Now, let $f$ be a permutation of $I_n$ and let $k = f(n)$.
+    Suppose $k = n$. 
+    Then $f$ is a permutation of $I_{n - 1}$, so by our hypothesis $f$ is a product of disjoint cycles.
+
+    Suppose $k \ne n$ and let $g = (n\ k) \circ f$.
+    Then $g(n) = n$, so $g = \sigma_1 \circ \cdots \circ \sigma_t$, 
+    where $\sigma_1, \ldots, \sigma_t$ are disjoint cycles that fix $n$.
+    Thus $f = (n\ k) \circ \sigma_1 \circ \cdots \circ \sigma_t$.
+
+    If no $\sigma_i$ moves $k$, then $(n\ k)$ is disjoint from each $\sigma_i$ and we are done.
+    Otherwise, since disjoint cycles commute, we may take $\sigma_1 = (k\ a_2\ \dots\ a_r)$. Then
+    \[(n\ k) \circ (k\ a_2\ \dots\ a_r) = (k\ a_2\ \dots\ a_r\ n),\]
+    which is disjoint from $\sigma_2, \ldots, \sigma_t$.
+    Thus $f$ is a product of disjoint cycles.
+\end{proof}
+
+\begin{problem}{B.2}
+    Prove that this product is unique up to the ordering of the cycles.
+\end{problem}
+
+\begin{problem}{B.3}
+    Let $a$ and $b$ be disjoint permutations. Prove that $ab = ba$ and that
+    \[
+      o(ab) = \lcm\bigl(o(a),\, o(b)\bigr).
+    \]
+    How can we easily read off the order of a permutation from its disjoint cycle
+    representation?
+\end{problem}
+
+\begin{problem}{B.4}
+    A cycle $(c_1\ c_2)$ is called a \emph{transposition}; it exchanges two elements.
+    Prove that every permutation is a product of transpositions (not necessarily disjoint).
+\end{problem}
+
+\begin{problem}{B.5}
+    The representation as a product of transpositions is not unique, but the parity
+    of the number of factors is determined by the permutation. That is, if a permutation
+    can be written as a product of an odd number of transpositions, then it can never be
+    written as a product of an even number of transpositions, and vice versa. Prove this.
+\end{problem}
+
+\begin{problem}{B.6}
+    Let $A_n$ be the subset of $S_n$ consisting of the even permutations. Show that
+    $A_n$ is a subgroup of $S_n$.
+\end{problem}
+
+
 \begin{problem}[Warmup]{(a)}
     Explain the arithmetic advantages of $\mathbb{Z}$, as compared with $\mathbb{N}$. How about $\mathbb{Q}$, as compared with $\mathbb{Z}$?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    With elements of $\mathbb{Z}$ we can always solve for $x$ in equations of the form
+    \[a + x = b,\]
+    namely $x = b - a \in \mathbb{Z}$, since every element of $\mathbb{Z}$ has an additive inverse.
+    Whereas if $a = 5, b = 4 \in \mathbb{N}$, then the only candidate is $x = 4 - 5 = -1 \notin \mathbb{N}$, so the equation has no solution in $\mathbb{N}$.
+
+    Similarly with elements of $\mathbb{Q}$, if $a \ne 0$, we can always solve for $x$ in equations of the form
+    \[ax = b,\]
+    namely $x = b/a \in \mathbb{Q}$, since every nonzero element of $\mathbb{Q}$ has a multiplicative inverse.
+    Whereas if $a = 2, b = 1 \in \mathbb{Z}$, then the only candidate is $x = \tfrac{1}{2} \notin \mathbb{Z}$, so the equation has no solution in $\mathbb{Z}$.
+\end{proof}
 
 \begin{problem}[Warmup]{(b)}
     Why isn't $\mathbb{Z}$ well ordered? Why isn't $\mathbb{Q}$ well ordered? Why isn't the set of all rational numbers $x$ with $0 \le x \le 1$ well ordered?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    There is no smallest element in 
+        $\{x \mid x < 0, x \in \mathbb{Z}\} \subset \mathbb{Z}$, 
+        since for any $x$ in this set, $x - 1$ is also in it and $x - 1 < x$. 
+        Thus $\mathbb{Z}$ is not well ordered.
+
+    Since $\{x \mid x < 0, x \in \mathbb{Z}\} \subset \mathbb{Q}$ as well, 
+        the same argument shows $\mathbb{Q}$ is not well ordered.
+
+    Let $S = \{x \in \mathbb{Q} \mid 0 \le x \le 1\}$ and consider the 
+        nonempty subset $T = \{x \in \mathbb{Q} \mid 0 < x \le 1\} \subset S$. 
+    For any $x \in T$, $\frac{x}{2} \in T$ and $\frac{x}{2} < x$, so $T$ has no smallest element. 
+    Thus $S$ is not well ordered.
+\end{proof}
 
 \begin{problem}[Warmup]{(c)}
     Suppose we have an infinite row of dominoes, set up on end. What sort of induction argument would convince us that knocking down the first domino will knock them all down?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Assume the dominoes are spaced so that whenever one falls, it knocks over the next.
+
+    If we have 1 domino and we knock down the first then all dominoes have been knocked over.
+
+    Suppose the argument holds for $n - 1$ dominoes.
+    Suppose we have a row of $n$ dominoes and knock down the first.
+    By our hypothesis the first $n - 1$ fall, but then the $n$th is knocked over by the $(n - 1)$th domino.
+    Thus all $n$ dominoes fall.
+    By induction, for every $n$ the $n$th domino falls, so every domino in the infinite row is knocked down.
+\end{proof}
 
 \begin{problem}[Warmup]{(d)}
     Explain why any finite subset of $\mathbb{Q}$ is well ordered.
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    First notice that for $x > 0$, $a/b < c/d \iff ax/b < cx/d$.
+
+    Take a finite subset of $\mathbb{Q}$, say
+    \[A = \{a_1 / b_1, \ldots, a_n / b_n\},\]
+        with each $b_i > 0$.
+    Now multiply through by $x = \operatorname{lcm}(b_1, \ldots, b_n) > 0$ and we get
+    \[A^* = \{x_1, \ldots, x_n\} \subset \mathbb{Z},\]
+        which is a finite subset of $\mathbb{Z}$.
+    Adding a large enough integer to every element moves $A^*$ into $\mathbb{N}$, which is well ordered.
+    Since multiplying by $x$ and adding a constant both preserve order, 
+        every nonempty subset of $A$ has a smallest element. Thus $A$ is well ordered.
+\end{proof}
 
 \begin{problem}{1}
     Prove using mathematical induction that for all positive integers $n$,
@@ -45,7 +201,15 @@
     Prove using mathematical induction that for all positive integers $n$,
     \[1^2 + 2^2 + 3^2 + \cdots + n^2 = \frac{n(2n + 1)(n + 1)}{6}.\]
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    We have $1^2 = 1 = \frac{1(2(1) + 1)(1 + 1)}{6}$.
+
+    Suppose the equality holds for a sum of $n - 1$ terms.
+    Then
+    \[\sum_{i = 1}^n i^2 = \sum_{i = 1}^{n - 1} i^2 + n^2 = \frac{(n - 1)(2n - 1)n}{6} + n^2 = \frac{n(2n^2 + 3n + 1)}{6} = \frac{n(2n + 1)(n + 1)}{6}.\]
+\end{proof}
 
 \begin{problem}{3}
     You probably recall from your previous mathematical work the \emph{triangle inequality:}
@@ -108,7 +272,19 @@ We can define $n!$ as follows. If $n <=1$, then $n! = 1$. If $n > 1$, then $n!
     Prove that for all positive integers $n$,
     \[1^3 + 2^3 + \cdots + n^3 = {\left(\frac{n(n + 1)}{2}\right)}^2.\]
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    We have $1^3 = 1 = {\left(\frac{1(1 + 1)}{2}\right)}^2$.
+
+    Suppose the equality holds for a sum of $n - 1$ terms.
+    Then
+    \[\sum_{i = 1}^n i^3 = \sum_{i = 1}^{n - 1} i^3 + n^3 
+        = {\left(\frac{(n - 1)n}{2}\right)}^2 + n^3 
+        = \frac{n^2\left((n - 1)^2 + 4n\right)}{4} 
+        = \frac{n^2(n + 1)^2}{4} 
+        = {\left(\frac{n(n + 1)}{2}\right)}^2.\]
+\end{proof}
 
 \begin{problem}{7}
     Prove the familiar geometric progression formula.
@@ -137,13 +313,38 @@ We can define $n!$ as follows. If $n <=1$, then $n! = 1$. If $n > 1$, then $n!
     Prove that for all positive integers $n$,
     \[\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \cdots + \frac{1}{n(n + 1)} = \frac{n}{n + 1}.\]
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    First 
+    \[\frac{1}{1 \cdot 2} = \frac{1}{1 + 1} = \frac{1}{2}.\]
+
+    Now, suppose the equality holds for $n - 1$ terms. Then 
+    \[\sum_{i=1}^n \frac{1}{i(i + 1)} = \sum_{i=1}^{n - 1} \frac{1}{i(i + 1)} + \frac{1}{n(n + 1)} = \frac{n - 1}{n} + \frac{1}{n(n + 1)} = \frac{(n - 1)(n + 1) + 1}{n(n + 1)} = \frac{n^2}{n(n + 1)} = \frac{n}{n + 1}.\]
+\end{proof}
 
 \begin{problem}{9}
     By trial and error, try to find the smallest positive integer expressible as
     $12x + 28y$, where $x$ and $y$ are allowed to be any integers.
 \end{problem}
-\unsolved
+\solved 
+
+\begin{proof}
+    \begin{center}
+    \newcommand{\np}{\cellcolor{red!25}}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{c|ccccccccc}
+        $y \backslash x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+        $-2$ & \np$-104$ & \np$-92$ & \np$-80$ & \np$-68$ & \np$-56$ & \np$-44$ & \np$-32$ & \np$-20$ & \np$-8$ \\
+        $-1$ & \np$-76$ & \np$-64$ & \np$-52$ & \np$-40$ & \np$-28$ & \np$-16$ & \np$-4$ & $8$ & $20$ \\
+        $0$  & \np$-48$ & \np$-36$ & \np$-24$ & \np$-12$ & \np$0$ & $12$ & $24$ & $36$ & $48$ \\
+        $1$  & \np$-20$ & \np$-8$ & $4$ & $16$ & $28$ & $40$ & $52$ & $64$ & $76$ \\
+        $2$  & $8$ & $20$ & $32$ & $44$ & $56$ & $68$ & $80$ & $92$ & $104$ \\
+    \end{tabular}
+    \end{center}
+    \unsolved
+    Based on the table above, $x = -2, y = 1$ gives the smallest positive integer expressible as $12x + 27y$.
+\end{proof}
 
 \begin{problem}{10}
     A \textbf{complete graph} is a collection of $n$ points, each of which is connected
@@ -151,8 +352,18 @@ We can define $n!$ as follows. If $n <=1$, then $n! = 1$. If $n > 1$, then $n!
     Use mathematical induction to prove that the complete graph on $n$ points has
     exactly $n(n - 1)/2$ lines.
 \end{problem}
-\unsolved
+\solved
 
+\begin{proof}
+    Clearly, a complete graph with a single node contains $0 = \frac{1(1 - 1)}{2}$ edges.
+
+    Suppose a complete graph of $n - 1$ nodes contains $\frac{(n - 1)(n - 2)}{2}$ edges.
+    Consider adding an additional node to the complete graph of $n - 1$ nodes.
+    Clearly, this node must be attached to $n - 1$ existing nodes creating $n - 1$ additional edges.
+    Thus the total number of edges is $\frac{(n - 1)(n - 2)}{2} + (n - 1) = \frac{(n - 1)(n - 2 + 2)}{2} = \frac{n(n - 1)}{2}$ edges as required.
+\end{proof}
+
+\newpage
 \begin{problem}{11}
     Consider the sequence $\{a_n\}$ defined inductively as follows:
     \[a_1 = a_2 = 1, \quad a_{n + 2} = 2a_{n + 1} - a_n.\]

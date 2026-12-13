@@ -16,14 +16,39 @@
 \unsolved
 
 \begin{problem}[Warmup]{(b)}
-    Consider the polynomial $x^3 - 2$. Describe its splitting field over the following fields: \[\mathbb{Q}, \quad \mathbb{R}, \quad \mathbb{Q}(i), \quad \mathbb{C}.\]
+    Consider the polynomial $x^3 - 2$. 
+    Describe its splitting field over the following fields: 
+    \[\mathbb{Q}, \quad \mathbb{R}, \quad \mathbb{Q}(i), \quad \mathbb{C}.\]
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Clearly $\sqrt[3]{2}$ is irrational, so the splitting field over
+    $\mathbb{Q}$ is $\mathbb{Q}(\sqrt[3]{2},\omega)$.
+
+    Over $\mathbb{R}$, the splitting field is
+    $\mathbb{R}(\omega)=\mathbb{C}$.
+
+    Over $\mathbb{Q}(i)$, the splitting field is
+    $\mathbb{Q}(i,\sqrt[3]{2},\omega)$.
+
+    Over $\mathbb{C}$, the polynomial already splits, so the
+    splitting field is $\mathbb{C}$.
+\end{proof}
 
 \begin{problem}[Warmup]{(c)}
     Let $F$ be a field, and suppose that $f \in F[x]$ has degree 1. What is the splitting field of $f$ over $F$?
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Notice that $f$ can be written as $f = ax + b$ where
+    $a, b \in F$.
+    Since $\deg(f) = 1$, we know $a \ne 0$. Then
+    \[ax + b = 0 \iff x + b/a = 0.\]
+    Clearly $-b/a \in F$, thus the splitting field of $f$
+    over $F$ is $F$.
+\end{proof}
 
 \begin{problem}{1}
     In this problem we check the claims made in Example 45.5.

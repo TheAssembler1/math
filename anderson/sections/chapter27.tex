@@ -58,7 +58,13 @@
     $\varphi(a + bi) = a$ is a group homomorphism (although it is not a ring
     homomorphism).
 \end{problem}
-\unsolved
+\solved
+
+\begin{proof}
+    Let $a + bi, c + di \in \mathbb{Z}[i]$.
+    Then 
+    \[\varphi((a + bi) + (a + bi)) = \varphi((a + a) + 2bi) = a + a = \varphi(a)  + \varphi(a).\]
+\end{proof}
 
 \begin{problem}{2}
     Can you find a group homomorphism from $\mathbb{Z}_2 \times \mathbb{Z}_2$ onto the
@@ -98,7 +104,15 @@
     Suppose that $G$ is an abelian group, and $\varphi$ is a group homomorphism whose
     domain is $G$. Prove that $\varphi(G)$ is abelian.
 \end{problem}
-\unsolved
+\solved 
+
+\begin{proof}
+    Let $x, y \in \varphi(G)$, so $x = \varphi(a)$ and $y = \varphi(b)$ for some $a, b \in G$.
+    We have $\varphi(a + b) = \varphi(a) + \varphi(b)$ and $\varphi(b + a) = \varphi(b) + \varphi(a)$.
+    But $a + b = b + a$ since $G$ is abelian, so $\varphi(a + b) = \varphi(b + a)$, and thus
+    $x + y = \varphi(a) + \varphi(b) = \varphi(b) + \varphi(a) = y + x$.
+    Therefore $\varphi(G)$ is abelian.
+\end{proof}
 
 \begin{problem}{8}
     Suppose that $R$ and $S$ are rings with unity, and $\varphi : R \to S$ is an onto ring
